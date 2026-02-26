@@ -1,0 +1,150 @@
+{% layout "base" %}
+
+{% block header %}
+    <h1>Share Your Experience ⭐</h1>
+{% endblock %}
+
+{% block content %}
+    <h2 style="color: #333333; margin-bottom: 20px; font-size: 24px;">
+        Hi {{ name }}!
+    </h2>
+    
+    <p style="margin-bottom: 16px; font-size: 16px;">
+        Thank you for choosing {{ projectName }}! We hope you had a great experience with us. Your feedback helps us improve and helps other users make informed decisions.
+    </p>
+    
+    <div style="background: linear-gradient(135deg, #00A75D10, #27AE6010); padding: 30px; border-radius: 16px; text-align: center; margin: 30px 0;">
+        <div style="font-size: 64px; margin-bottom: 16px;">⭐⭐⭐⭐⭐</div>
+        <h3 style="color: #333; font-size: 24px; margin-bottom: 12px;">How Was Your Experience?</h3>
+        <p style="color: #5a5a5a; font-size: 16px; margin-bottom: 24px;">
+            It only takes 2 minutes to share your thoughts
+        </p>
+        <a href="{{ review_url }}" class="button" style="font-size: 18px; padding: 18px 48px;">
+            Leave a Review
+        </a>
+    </div>
+    
+    {% if transaction_type %}
+    <div class="card">
+        <h3 style="color: #00A75D; margin-bottom: 16px;">Transaction Summary</h3>
+        
+        <div style="background: white; padding: 20px; border-radius: 12px; border: 2px solid #00A75D20;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                <span style="color: #5a5a5a;">Type</span>
+                <span style="font-weight: 600; color: #333;">{{ transaction_type | capitalize }}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                <span style="color: #5a5a5a;">Vehicle</span>
+                <span style="font-weight: 600; color: #333;">{{ vehicle_make }} {{ vehicle_model }}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                <span style="color: #5a5a5a;">Date</span>
+                <span style="font-weight: 600; color: #333;">{{ transaction_date | date: "%B %d, %Y" }}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+                <span style="color: #5a5a5a;">ID</span>
+                <span style="font-weight: 600; color: #00A75D;">#{{ transaction_id }}</span>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    
+    <div style="background: #d1ecf1; padding: 24px; border-radius: 12px; margin: 24px 0;">
+        <h3 style="color: #0c5460; margin-bottom: 16px; font-size: 18px;">📝 What to Include in Your Review</h3>
+        <ul style="color: #0c5460; font-size: 14px; padding-left: 20px; margin: 0;">
+            <li style="margin-bottom: 10px;"><strong>Vehicle Condition:</strong> Was it clean and well-maintained?</li>
+            <li style="margin-bottom: 10px;"><strong>Process:</strong> How smooth was the transaction?</li>
+            <li style="margin-bottom: 10px;"><strong>Customer Service:</strong> Was our team helpful?</li>
+            <li style="margin-bottom: 10px;"><strong>Overall Experience:</strong> Would you recommend us?</li>
+            <li><strong>Suggestions:</strong> How can we improve?</li>
+        </ul>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0;">
+        <div style="background: #fff; padding: 24px; border-radius: 12px; border: 2px solid #00A75D; text-align: center;">
+            <div style="font-size: 48px; margin-bottom: 12px;">😊</div>
+            <h4 style="color: #00A75D; margin-bottom: 8px; font-size: 16px;">Had a Great Experience?</h4>
+            <p style="color: #5a5a5a; font-size: 13px; margin: 0;">
+                Share your positive feedback and help others discover {{ projectName }}!
+            </p>
+        </div>
+        
+        <div style="background: #fff; padding: 24px; border-radius: 12px; border: 2px solid #ffc107; text-align: center;">
+            <div style="font-size: 48px; margin-bottom: 12px;">💡</div>
+            <h4 style="color: #856404; margin-bottom: 8px; font-size: 16px;">Room for Improvement?</h4>
+            <p style="color: #5a5a5a; font-size: 13px; margin: 0;">
+                Your constructive feedback helps us serve you better next time.
+            </p>
+        </div>
+    </div>
+    
+    <div style="background: #d4edda; padding: 24px; border-radius: 12px; margin: 24px 0;">
+        <h3 style="color: #155724; margin-bottom: 16px; font-size: 18px; text-align: center;">🎁 Review Rewards</h3>
+        <p style="color: #155724; text-align: center; margin-bottom: 20px; font-size: 14px;">
+            As a thank you for your feedback, you'll receive:
+        </p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+            <div style="background: white; padding: 16px; border-radius: 8px; text-align: center;">
+                <div style="font-size: 32px; margin-bottom: 8px;">🏆</div>
+                <div style="font-weight: 600; color: #155724; font-size: 14px;">{{ points | default: "100" }} Points</div>
+            </div>
+            <div style="background: white; padding: 16px; border-radius: 8px; text-align: center;">
+                <div style="font-size: 32px; margin-bottom: 8px;">🎫</div>
+                <div style="font-weight: 600; color: #155724; font-size: 14px;">10% Coupon</div>
+            </div>
+            <div style="background: white; padding: 16px; border-radius: 8px; text-align: center;">
+                <div style="font-size: 32px; margin-bottom: 8px;">⭐</div>
+                <div style="font-weight: 600; color: #155724; font-size: 14px;">VIP Status</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="divider"></div>
+    
+    <div style="background: linear-gradient(135deg, #00A75D, #27AE60); padding: 30px; border-radius: 16px; text-align: center; color: white; margin: 24px 0;">
+        <h3 style="font-size: 22px; margin-bottom: 12px;">Love {{ projectName }}?</h3>
+        <p style="opacity: 0.95; font-size: 15px; margin-bottom: 20px;">
+            Share your experience on social media and tag us!
+        </p>
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <a href="{{ facebook_share_url }}" style="display: inline-block; padding: 12px 24px; background: white; color: #00A75D; text-decoration: none; border-radius: 25px; font-weight: 600; font-size: 14px;">
+                📘 Facebook
+            </a>
+            <a href="{{ twitter_share_url }}" style="display: inline-block; padding: 12px 24px; background: white; color: #00A75D; text-decoration: none; border-radius: 25px; font-weight: 600; font-size: 14px;">
+                🐦 Twitter
+            </a>
+            <a href="{{ instagram_share_url }}" style="display: inline-block; padding: 12px 24px; background: white; color: #00A75D; text-decoration: none; border-radius: 25px; font-weight: 600; font-size: 14px;">
+                📸 Instagram
+            </a>
+        </div>
+    </div>
+    
+    <div style="background: #fff3cd; padding: 20px; border-radius: 12px; border-left: 4px solid #ffc107; margin: 24px 0;">
+        <p style="margin: 0; color: #856404; font-size: 14px;">
+            <strong>💬 Need to Contact Us First?</strong><br>
+            If you experienced any issues, please reach out to our support team before leaving a review. We're here to make things right!
+        </p>
+    </div>
+    
+    <div style="text-align: center; margin: 30px 0;">
+        <a href="{{ review_url }}" class="button" style="font-size: 18px; padding: 18px 48px; margin-bottom: 16px;">
+            Write Your Review Now
+        </a>
+        <br>
+        <a href="{{ contact_support_url }}" class="button button-secondary">Contact Support First</a>
+    </div>
+    
+    <div class="divider"></div>
+    
+    <div style="text-align: center; background: #f9fafb; padding: 20px; border-radius: 12px;">
+        <p style="color: #5a5a5a; font-size: 13px; margin: 0; line-height: 1.6;">
+            <strong>Your review will be public</strong><br>
+            Reviews are visible to all users and help build trust in our community.<br>
+            We may feature exceptional reviews on our website and marketing materials.
+        </p>
+    </div>
+    
+    <p style="color: #5a5a5a; font-size: 14px; text-align: center; margin-top: 24px;">
+        Thank you for being part of the {{ projectName }} community! 💚
+    </p>
+{% endblock %}

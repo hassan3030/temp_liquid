@@ -1,0 +1,71 @@
+
+<!-- Liquid Variables
+{{ subject }} (Title of the email section)
+{{ category }} (Contact category)
+{{ priority }} (High, Normal, Low)
+{{ message }} (User message)
+{{ icon }} (Emoji or icon descriptor)
+{{ action_url }} (Link to manage the contact)
+ -->
+
+<tr>
+    <td class="content" style="padding: 40px; background-color: #ffffff;">
+        <!-- Header Info -->
+        <div style="text-align: center; margin-bottom: 35px;">
+            <div style="font-size: 54px; margin-bottom: 15px;">{{ icon | default: '📩' }}</div>
+            <h2 style="margin: 0; color: #002b55; font-size: 24px; font-weight: 800; line-height: 1.3;">{{ subject }}</h2>
+            <p style="margin: 10px 0 0; color: #737373; font-size: 15px;">A new contact request has been submitted to your team.</p>
+        </div>
+
+        <!-- Contact Summary Card -->
+        <div style="background-color: #fcfcfc; border: 1px solid #edeff2; border-radius: 16px; padding: 25px; margin-bottom: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.02);">
+            <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td style="padding-bottom: 20px; border-bottom: 1px solid #f0f0f0;">
+                        <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+                            <tr>
+                                <td width="50%">
+                                    <div style="color: #64748b; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Category</div>
+                                    <div style="color: #002b55; font-weight: 700; font-size: 15px;">{{ category | capitalize }}</div>
+                                </td>
+                                <td width="50%" align="right">
+                                    <div style="color: #64748b; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Priority</div>
+                                    {% if priority == 'high' or priority == 'High' %}
+                                        <span style="display: inline-block; padding: 4px 12px; background-color: #fee2e2; color: #dc2626; border-radius: 50px; font-size: 11px; font-weight: 700;">Critical</span>
+                                    {% elsif priority == 'normal' or priority == 'Normal' %}
+                                        <span style="display: inline-block; padding: 4px 12px; background-color: #e0f2fe; color: #002b55; border-radius: 50px; font-size: 11px; font-weight: 700;">Normal</span>
+                                    {% else %}
+                                        <span style="display: inline-block; padding: 4px 12px; background-color: #f1f5f9; color: #64748b; border-radius: 50px; font-size: 11px; font-weight: 700;">{{ priority }}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding-top: 20px;">
+                        <div style="color: #64748b; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px;">User Message</div>
+                        <div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; color: #333333; font-size: 15px; line-height: 1.6; font-style: italic;">
+                            "{{ message }}"
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Management Note -->
+        <div style="background-color: #f0fdf4; border-left: 4px solid #00a75d; padding: 15px 20px; margin-bottom: 40px; border-radius: 4px;">
+            <p style="margin: 0; color: #166534; font-size: 14px; font-weight: 600; line-height: 1.5;">
+                ✅ Management Notification: Please review this inquiry in your dashboard to ensure a timely response.
+            </p>
+        </div>
+
+        <!-- Call to Action -->
+        <div style="text-align: center;">
+            <a href="https://dev.swibba.com{{ action_url }}" style="display: inline-block; padding: 16px 40px; background: linear-gradient(135deg, #002b55 0%, #00a75d 100%); color: #ffffff; text-decoration: none; border-radius: 10px; font-weight: 700; font-size: 16px; box-shadow: 0 6px 20px rgba(0, 43, 85, 0.15); transition: all 0.3s ease;">Open Contact Manager</a>
+            <p style="margin-top: 25px; color: #737373; font-size: 13px; line-height: 1.6;">
+                This is an automated notification from the SWIBBA administration system.
+            </p>
+        </div>
+    </td>
+</tr>

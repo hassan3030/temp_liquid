@@ -1,0 +1,47 @@
+
+<!-- Liquid Variables
+{{ subject }} (The email subject)
+{{ message }} (The review description, e.g., 'h.h left you a 4-star review')
+{{ icon }} (e.g., 'star')
+{{ action_url }} (Link to view the review)
+{{ priority }} (e.g., 'low')
+ -->
+
+<tr>
+    <td class="content" style="padding: 40px; background-color: #ffffff;">
+        <!-- Celebration Header -->
+        <div style="text-align: center; margin-bottom: 35px;">
+            <div style="font-size: 60px; margin-bottom: 20px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));">⭐</div>
+            <h2 style="margin: 0; color: #002b55; font-size: 26px; font-weight: 800; line-height: 1.3;">{{ subject | default: 'You received a new review!' }}</h2>
+            <p style="margin: 12px 0 0; color: #737373; font-size: 16px; font-weight: 500;">Your reputation is growing on SWIBBA.</p>
+        </div>
+
+        <!-- Review Highlight Card -->
+        <div style="background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%); border: 1px solid #e2e8f0; border-radius: 20px; padding: 35px; margin-bottom: 35px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
+            <div style="display: inline-block; background-color: #fffbeb; padding: 10px 20px; border-radius: 50px; border: 1px solid #fde68a; margin-bottom: 25px;">
+                <span style="color: #d97706; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">New Feedback</span>
+            </div>
+            
+            <p style="margin: 0; color: #1a1a1a; font-size: 20px; font-weight: 700; line-height: 1.5;">
+                {{ message }}
+            </p>
+            
+            <div style="margin: 25px 0; color: #ffca28; font-size: 24px;">
+                ★★★★★
+            </div>
+
+            <p style="margin: 0; color: #64748b; font-size: 14px; line-height: 1.6;">
+                Great job! Reviews like this help build trust within our community and make it easier for others to trade with you.
+            </p>
+        </div>
+
+        <!-- Call to Action -->
+        <div style="text-align: center;">
+            <a href="https://dev.swibba.com{{ action_url }}" style="display: inline-block; padding: 18px 45px; background: linear-gradient(135deg, #002b55 0%, #00a75d 100%); color: #ffffff; text-decoration: none; border-radius: 12px; font-weight: 800; font-size: 16px; box-shadow: 0 10px 30px rgba(0, 43, 85, 0.2); transition: all 0.3s ease;">Read Full Review</a>
+            
+            <p style="margin-top: 30px; color: #94a3b8; font-size: 13px; line-height: 1.6;">
+                Want to respond? You can message the reviewer or reply to feedback directly from your dashboard.
+            </p>
+        </div>
+    </td>
+</tr>

@@ -1,0 +1,69 @@
+
+<!-- Liquid Variables
+{{ subject }} (e.g., '🎉 Your item has been sold!')
+{{ from }} (Optional: name of the buyer)
+{{ category }} (e.g., 'sale_completion')
+{{ priority }} (e.g., 'high')
+{{ message }} (e.g., 'Your listing has been sold. Check your dashboard for details.')
+{{ icon }} (e.g., 'check_circle')
+{{ action_url }} (Link to view the order)
+ -->
+
+<tr>
+    <td class="content" style="padding: 40px; background-color: #ffffff;">
+        <!-- Success Celebration Header -->
+        <div style="text-align: center; margin-bottom: 35px;">
+            <div style="font-size: 64px; margin-bottom: 20px;">🎉</div>
+            <h2 style="margin: 0; color: #002b55; font-size: 28px; font-weight: 800; line-height: 1.3;">{{ subject | default: 'Your item has been sold!' }}</h2>
+            <p style="margin: 12px 0 0; color: #737373; font-size: 16px; font-weight: 500;">Congratulations on your latest successful transaction!</p>
+        </div>
+
+        <!-- Order Success Card -->
+        <div style="background: linear-gradient(135deg, #002b55 0%, #00a75d 100%); border-radius: 20px; padding: 40px 30px; margin-bottom: 35px; text-align: center; box-shadow: 0 10px 30px rgba(0, 43, 85, 0.2);">
+            <div style="display: inline-block; background-color: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.3); margin-bottom: 25px;">
+                <span style="color: #ffffff; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 1px;">✅ Sale Completed</span>
+            </div>
+            
+            <p style="margin: 0; color: #ffffff; font-size: 18px; font-weight: 700; line-height: 1.5;">
+                {{ message }}
+            </p>
+            
+            {% if from %}
+            <p style="margin: 15px 0 0; color: rgba(255,255,255,0.9); font-size: 14px;">
+                Buyer: <strong>{{ from }}</strong>
+            </p>
+            {% endif %}
+        </div>
+
+        <!-- Next Steps -->
+        <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 25px; margin-bottom: 40px;">
+            <h4 style="margin: 0 0 15px; color: #002b55; font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; text-align: center;">Next Steps for You</h4>
+            <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td style="padding: 8px 0; color: #475569; font-size: 14px; line-height: 1.6;">
+                        <span style="color: #00a75d; margin-right: 8px;">✔</span> Prepare the item for handover or delivery.
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px 0; color: #475569; font-size: 14px; line-height: 1.6;">
+                        <span style="color: #00a75d; margin-right: 8px;">✔</span> Coordinate with the buyer via SWIBBA messages.
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px 0; color: #475569; font-size: 14px; line-height: 1.6;">
+                        <span style="color: #00a75d; margin-right: 8px;">✔</span> Marking the order as fulfilled once delivered.
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Call to Action -->
+        <div style="text-align: center;">
+            <a href="https://dev.swibba.com{{ action_url }}" style="display: inline-block; padding: 18px 50px; background: #002b55; color: #ffffff; text-decoration: none; border-radius: 12px; font-weight: 800; font-size: 16px; box-shadow: 0 6px 15px rgba(0, 43, 85, 0.15); transition: all 0.3s ease;">View Order Details</a>
+            
+            <p style="margin-top: 30px; color: #94a3b8; font-size: 13px; line-height: 1.6;">
+                Thank you for selling on SWIBBA. We appreciate your contribution to the marketplace!
+            </p>
+        </div>
+    </td>
+</tr>

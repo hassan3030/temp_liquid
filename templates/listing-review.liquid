@@ -1,0 +1,75 @@
+
+
+<!-- Liquid Variables
+{{ subject }} (Title of the email section)
+{{ emoji }} (Main visual icon at the top)
+{{ list-name }} (The listing title)
+{{ list-image }} (URL for the listing thumbnail)
+{{ list-date-verify }} (Date of review)
+{{ list-status }} (Handles published or rejection logic)
+{{ rejection_reason }} (Only shown if rejected)
+ -->
+
+<tr>
+    <td class="content" style="padding: 40px; background-color: #ffffff;">
+        <!-- Status Icon & Title -->
+        <div style="text-align: center; margin-bottom: 35px;">
+            <div style="font-size: 54px; margin-bottom: 15px;">{{ emoji }}</div>
+            <h2 style="margin: 0; color: #002b55; font-size: 24px; font-weight: 800; line-height: 1.3;">{{ subject }}</h2>
+        </div>
+
+        <!-- Listing Details Card -->
+        <div style="background-color: #fcfcfc; border: 1px solid #edeff2; border-radius: 16px; padding: 25px; margin-bottom: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.02);">
+            <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+                <tr>
+                    {% if list-image %}
+                    <td width="130" style="vertical-align: top; padding-right: 25px;">
+                        <div style="border-radius: 12px; overflow: hidden; border: 1px solid #e5e7eb;">
+                            <img src="{{ list-image }}" alt="{{ list-name }}" width="130" style="display: block; width: 100%; height: auto;">
+                        </div>
+                    </td>
+                    {% endif %}
+                    <td style="vertical-align: middle;">
+                        <div style="margin-bottom: 12px;">
+                            {% if list-status == 'published' %}
+                            <span style="display: inline-block; padding: 5px 14px; background-color: #00a75d; color: #ffffff; border-radius: 50px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">✓ Published</span>
+                            {% elsif list-status == 'rejection' %}
+                            <span style="display: inline-block; padding: 5px 14px; background-color: #dc2626; color: #ffffff; border-radius: 50px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">✕ Rejected</span>
+                            {% else %}
+                            <span style="display: inline-block; padding: 5px 14px; background-color: #002b55; color: #ffffff; border-radius: 50px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">{{ list-status }}</span>
+                            {% endif %}
+                        </div>
+                        <h3 style="margin: 0 0 8px; color: #1a1a1a; font-size: 20px; font-weight: 700;">{{ list-name }}</h3>
+                        <p style="margin: 0; color: #737373; font-size: 14px; font-weight: 500;">Reviewed on: <span style="color: #333333;">{{ list-date-verify }}</span></p>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Rejection Details (Conditional) -->
+        {% if list-status == 'rejection' %}
+        <div style="background-color: #fffafb; border: 1px solid #ffe4e6; border-radius: 12px; padding: 20px 25px; margin-bottom: 30px;">
+            <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                <span style="color: #e11d48; font-size: 18px; margin-right: 8px;">⚠️</span>
+                <span style="color: #9f1239; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">Reason for Rejection</span>
+            </div>
+            <p style="margin: 0; color: #be123c; font-size: 15px; line-height: 1.6; font-style: italic;">"{{ rejection_reason }}"</p>
+        </div>
+        {% endif %}
+
+        <!-- Notification Message -->
+        <div style="background-color: #f0f7ff; border-left: 4px solid #002b55; padding: 15px 20px; margin-bottom: 35px; border-radius: 4px;">
+            <p style="margin: 0; color: #002b55; font-size: 14px; font-weight: 600; line-height: 1.5;">
+                Your listing status has been updated. Professional review is complete and the current status is live in your dashboard.
+            </p>
+        </div>
+
+        <!-- Call to Action -->
+        <div style="text-align: center;">
+            <p style="color: #525252; font-size: 15px; margin-bottom: 25px; line-height: 1.6;">
+                Please visit your account dashboard to view more details or make any necessary adjustments to your listings.
+            </p>
+            <a href="https://dev.swibba.com/en/auth/login" style="display: inline-block; padding: 16px 36px; background: linear-gradient(135deg, #002b55 0%, #00a75d 100%); color: #ffffff; text-decoration: none; border-radius: 10px; font-weight: 700; font-size: 16px; box-shadow: 0 6px 20px rgba(0, 43, 85, 0.15); transition: all 0.3s ease;">Go to My Dashboard</a>
+        </div>
+    </td>
+</tr>

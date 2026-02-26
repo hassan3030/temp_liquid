@@ -1,0 +1,51 @@
+
+<!-- Liquid Variables
+{{ offer-status }} (The initial status of the offer e.g., 'Pending', 'Submitted')
+{{ from }} (The name of the user who created the offer)
+{{ action-url }} (Link to view the offer on the dashboard)
+{{ subject }} (The email subject)
+ -->
+
+<tr>
+    <td class="content" style="padding: 40px; background-color: #ffffff;">
+        <!-- Success Header -->
+        <div style="text-align: center; margin-bottom: 35px;">
+            <div style="font-size: 54px; margin-bottom: 15px;">🚀</div>
+            <h2 style="margin: 0; color: #002b55; font-size: 24px; font-weight: 800; line-height: 1.3;">{{ subject | default: 'Offer Successfully Created!' }}</h2>
+            <p style="margin: 10px 0 0; color: #737373; font-size: 15px;">
+                Congratulations! <strong>{{ from }}</strong>, your offer has been officially registered on the platform.
+            </p>
+        </div>
+
+        <!-- Confirmation Card -->
+        <div style="background-color: #f0fdf4; border: 1px solid #dcfce7; border-radius: 16px; padding: 30px; margin-bottom: 35px; text-align: center;">
+            <div style="margin-bottom: 15px; color: #166534; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Current Status</div>
+            
+            <div style="display: inline-block; padding: 8px 24px; background-color: #00a75d; color: #ffffff; border-radius: 50px; font-size: 14px; font-weight: 700; box-shadow: 0 4px 10px rgba(0, 167, 93, 0.2);">
+                {{ offer-status | default: 'PENDING' | upcase }}
+            </div>
+
+            <p style="margin: 25px 0 0; color: #14532d; font-size: 16px; line-height: 1.6;">
+                Your proposal has been sent to the seller. You will be notified immediately when there is an update or a counter-offer.
+            </p>
+        </div>
+
+        <!-- Next Steps -->
+        <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 35px;">
+            <h4 style="margin: 0 0 10px; color: #002b55; font-size: 14px; font-weight: 700; text-align: center;">What happens next?</h4>
+            <p style="margin: 0; color: #475569; font-size: 13px; line-height: 1.6; text-align: center;">
+                The seller has been notified and will review your terms. You can track this offer and all your negotiations directly from your dashboard.
+            </p>
+        </div>
+
+        <!-- Call to Action -->
+        <div style="text-align: center;">
+            <a href="https://dev.swibba.com{{ action-url }}" style="display: inline-block; padding: 16px 45px; background: linear-gradient(135deg, #002b55 0%, #00a75d 100%); color: #ffffff; text-decoration: none; border-radius: 12px; font-weight: 800; font-size: 16px; box-shadow: 0 10px 30px rgba(0, 43, 85, 0.2); transition: all 0.3s ease;">Track My Offer</a>
+        </div>
+
+        <!-- Footer Help -->
+        <p style="margin-top: 40px; color: #94a3b8; font-size: 12px; text-align: center;">
+            Need help with your negotiation? <a href="https://dev.swibba.com/help" style="color: #00a75d; text-decoration: none; font-weight: 600;">Visit our Help Center</a>.
+        </p>
+    </td>
+</tr>

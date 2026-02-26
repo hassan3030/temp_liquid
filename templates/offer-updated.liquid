@@ -1,0 +1,48 @@
+
+<!-- Liquid Variables
+{{ offer-status }} (The new status of the offer e.g., 'Counter Offer', 'Updated')
+{{ from }} (The name of the person who updated the offer)
+{{ action-url }} (Link to view the offer details)
+{{ subject }} (The email subject)
+ -->
+
+<tr>
+    <td class="content" style="padding: 40px; background-color: #ffffff;">
+        <!-- Header Section -->
+        <div style="text-align: center; margin-bottom: 35px;">
+            <div style="font-size: 54px; margin-bottom: 15px;">🔄</div>
+            <h2 style="margin: 0; color: #002b55; font-size: 24px; font-weight: 800; line-height: 1.3;">{{ subject | default: 'Offer Update Notification' }}</h2>
+            <p style="margin: 10px 0 0; color: #737373; font-size: 15px;">
+                <strong>{{ from }}</strong> has updated their offer.
+            </p>
+        </div>
+
+        <!-- Update Info Card -->
+        <div style="background-color: #f8fbff; border: 1px solid #e0e9f4; border-radius: 16px; padding: 30px; margin-bottom: 35px; text-align: center;">
+            <div style="margin-bottom: 15px; color: #64748b; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Current Status</div>
+            
+            <div style="display: inline-block; padding: 8px 24px; background-color: #002b55; color: #ffffff; border-radius: 50px; font-size: 14px; font-weight: 700; box-shadow: 0 4px 10px rgba(0, 43, 85, 0.2);">
+                {{ offer-status | upcase }}
+            </div>
+
+            <p style="margin: 25px 0 0; color: #334155; font-size: 16px; line-height: 1.6;">
+                The terms of the offer have been modified. Please review the updated details on your dashboard to proceed with the transaction.
+            </p>
+        </div>
+
+        <!-- Call to Action -->
+        <div style="text-align: center;">
+            <p style="color: #64748b; font-size: 14px; margin-bottom: 25px;">
+                Quick responses help in closing deals faster.
+            </p>
+            <a href="https://dev.swibba.com{{ action-url }}" style="display: inline-block; padding: 16px 45px; background: linear-gradient(135deg, #002b55 0%, #00a75d 100%); color: #ffffff; text-decoration: none; border-radius: 12px; font-weight: 800; font-size: 16px; box-shadow: 0 10px 30px rgba(0, 43, 85, 0.2); transition: all 0.3s ease;">View Updated Offer</a>
+        </div>
+
+        <!-- Footer Reminder -->
+        <div style="margin-top: 40px; border-top: 1px solid #f1f5f9; padding-top: 25px;">
+            <p style="margin: 0; color: #94a3b8; font-size: 12px; line-height: 1.6; text-align: center;">
+                If you have any questions or need assistance, visit our Help Center or contact our support team.
+            </p>
+        </div>
+    </td>
+</tr>

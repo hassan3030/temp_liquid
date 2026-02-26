@@ -1,0 +1,53 @@
+
+<!-- Liquid Variables Summary
+{{ subject }} (The email subject, e.g., '📦 Order Confirmed!')
+{{ message }} (The main notification text)
+{{ icon }} (Emoji or icon descriptor)
+{{ action_url }} (Link to view the order details)
+{{ priority }} (e.g., 'high')
+{{ category }} (e.g., 'purchase_confirmation')
+ -->
+
+<tr>
+    <td class="content" style="padding: 40px; background-color: #ffffff;">
+        <!-- Confirmation Header -->
+        <div style="text-align: center; margin-bottom: 35px;">
+            <div style="font-size: 54px; margin-bottom: 15px;">🛍️</div>
+            <h2 style="margin: 0; color: #002b55; font-size: 24px; font-weight: 800; line-height: 1.3;">{{ subject | default: 'Order Confirmed!' }}</h2>
+            <p style="margin: 10px 0 0; color: #737373; font-size: 15px;">Your transaction has been securely processed on SWIBBA.</p>
+        </div>
+
+        <!-- Order Summary Card -->
+        <div style="background-color: #f0fdf4; border: 1px solid #dcfce7; border-radius: 20px; padding: 35px; margin-bottom: 35px; text-align: center; box-shadow: 0 4px 15px rgba(0, 167, 93, 0.05);">
+            <div style="display: inline-block; background-color: #00a75d; color: #ffffff; padding: 6px 16px; border-radius: 50px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">
+                Confirmed
+            </div>
+            
+            <p style="margin: 0; color: #166534; font-size: 18px; font-weight: 700; line-height: 1.5;">
+                {{ message }}
+            </p>
+            
+            <p style="margin: 15px 0 0; color: #334155; font-size: 14px; line-height: 1.6;">
+                The seller has been notified and is preparing your items. You will receive another notification as soon as the status changes or the item is ready for handover.
+            </p>
+        </div>
+
+        <!-- Trust Note -->
+        <div style="background-color: #f8fafc; border-left: 4px solid #002b55; padding: 15px 20px; margin-bottom: 40px; border-radius: 4px;">
+            <p style="margin: 0; color: #002b55; font-size: 14px; font-weight: 600; line-height: 1.5;">
+                🛡️ Trusted Marketplace Guarantee: Your payment is held securely according to our policy.
+            </p>
+        </div>
+
+        <!-- Call to Action -->
+        <div style="text-align: center;">
+            <a href="https://dev.swibba.com{{ action_url }}" style="display: inline-block; padding: 18px 50px; background: linear-gradient(135deg, #002b55 0%, #00a75d 100%); color: #ffffff; text-decoration: none; border-radius: 12px; font-weight: 800; font-size: 16px; box-shadow: 0 10px 30px rgba(0, 43, 85, 0.2); transition: all 0.3s ease;">Track My Order</a>
+        </div>
+
+        <!-- Footer Help -->
+        <p style="margin-top: 40px; color: #94a3b8; font-size: 12px; text-align: center; line-height: 1.6;">
+            Thank you for choosing SWIBBA for your purchase.<br>
+            <a href="https://dev.swibba.com/help" style="color: #00a75d; text-decoration: none; font-weight: 600;">Visit Help Center</a>
+        </p>
+    </td>
+</tr>

@@ -1,0 +1,54 @@
+
+<!-- Liquid Variables
+{{ offer-status }} (The current status of the offer e.g., 'Accepted', 'Finalized')
+{{ from }} (The name of the user who accepted the offer)
+{{ action-url }} (Link to view the offer or proceed to next steps)
+{{ subject }} (The email subject)
+ -->
+
+<tr>
+    <td class="content" style="padding: 40px; background-color: #ffffff;">
+        <!-- Celebration Header -->
+        <div style="text-align: center; margin-bottom: 35px;">
+            <div style="font-size: 60px; margin-bottom: 20px;">🎉</div>
+            <h2 style="margin: 0; color: #002b55; font-size: 28px; font-weight: 800; line-height: 1.3;">{{ subject | default: 'Offer Accepted!' }}</h2>
+            <p style="margin: 12px 0 0; color: #737373; font-size: 16px;">
+                Great news! <strong>{{ from }}</strong> has accepted your offer.
+            </p>
+        </div>
+
+        <!-- Success Card -->
+        <div style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 1px solid #bbf7d0; border-radius: 20px; padding: 35px; margin-bottom: 35px; text-align: center; box-shadow: 0 4px 15px rgba(0, 167, 93, 0.08);">
+            <div style="margin-bottom: 15px; color: #166534; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Status Update</div>
+            
+            <div style="display: inline-block; padding: 10px 30px; background-color: #00a75d; color: #ffffff; border-radius: 50px; font-size: 16px; font-weight: 800; box-shadow: 0 6px 15px rgba(0, 167, 93, 0.25);">
+                {{ offer-status | default: 'ACCEPTED' | upcase }}
+            </div>
+
+            <p style="margin: 25px 0 0; color: #14532d; font-size: 17px; font-weight: 600; line-height: 1.6;">
+                The deal is moving forward! You can now proceed with the final steps of your transaction.
+            </p>
+        </div>
+
+        <!-- Next Steps / Instructions -->
+        <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 25px; margin-bottom: 40px;">
+            <h4 style="margin: 0 0 15px; color: #002b55; font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; text-align: center;">Next Steps</h4>
+            <ul style="margin: 0; padding: 0 0 0 20px; color: #475569; font-size: 14px; line-height: 1.8;">
+                <li>Review the finalized terms on your dashboard.</li>
+                <li>Coordinate with the other party through SWIBBA chat.</li>
+                <li>Ensure a safe and secure completion of the deal.</li>
+            </ul>
+        </div>
+
+        <!-- Call to Action -->
+        <div style="text-align: center;">
+            <a href="https://dev.swibba.com{{ action-url }}" style="display: inline-block; padding: 18px 50px; background: linear-gradient(135deg, #002b55 0%, #00a75d 100%); color: #ffffff; text-decoration: none; border-radius: 12px; font-weight: 800; font-size: 16px; box-shadow: 0 10px 30px rgba(0, 43, 85, 0.2); transition: all 0.3s ease;">Proceed with Deal</a>
+        </div>
+
+        <!-- Help Link -->
+        <p style="margin-top: 40px; color: #94a3b8; font-size: 12px; text-align: center;">
+            Congratulations on your successful deal!<br>
+            Need help? <a href="https://dev.swibba.com/customer-service" style="color: #00a75d; text-decoration: none; font-weight: 600;">Contact our support team</a>.
+        </p>
+    </td>
+</tr>

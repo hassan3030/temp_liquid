@@ -1,0 +1,55 @@
+
+<!-- Liquid Variables
+{{ subject }} (The email subject/title)
+{{ from }} (Name or email of the sender)
+{{ message }} (The message content)
+{{ action_url }} (Link to view the message/chat)
+{{ priority }} (Optional: high, normal)
+ -->
+
+<tr>
+    <td class="content" style="padding: 40px; background-color: #ffffff;">
+        <!-- Message Notification Icon -->
+        <div style="text-align: center; margin-bottom: 30px;">
+            <div style="font-size: 54px; margin-bottom: 15px;">💬</div>
+            <h2 style="margin: 0; color: #002b55; font-size: 24px; font-weight: 800; line-height: 1.3;">{{ subject | default: 'New Message Received' }}</h2>
+            <p style="margin: 10px 0 0; color: #737373; font-size: 15px;">You have a new message from <strong>{{ from }}</strong>.</p>
+        </div>
+
+        <!-- Chat Bubble / Card -->
+        <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 20px; padding: 30px; margin-bottom: 35px; position: relative;">
+            <!-- Priority Badge (Optional) -->
+            {% if priority == 'high' or priority == 'High' %}
+            <div style="position: absolute; top: -12px; right: 20px; background-color: #dc2626; color: #ffffff; padding: 4px 12px; border-radius: 50px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);">
+                Urgent
+            </div>
+            {% endif %}
+
+            <div style="margin-bottom: 15px; display: flex; align-items: center;">
+                <div style="width: 40px; height: 40px; background-color: #002b55; border-radius: 50%; color: #ffffff; text-align: center; line-height: 40px; font-weight: 700; font-size: 18px; margin-right: 12px;">
+                    {{ from | slice: 0 | upcase }}
+                </div>
+                <div style="color: #002b55; font-weight: 700; font-size: 15px;">{{ from }}</div>
+            </div>
+
+            <div style="background-color: #ffffff; border-radius: 12px; padding: 20px; color: #333333; font-size: 16px; line-height: 1.6; border: 1px solid #edf2f7; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+                {{ message }}
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div style="text-align: center;">
+            <p style="color: #64748b; font-size: 14px; margin-bottom: 25px;">
+                Log in to your account to read the full thread and reply to {{ from }}.
+            </p>
+            <a href="https://dev.swibba.com{{ action_url }}" style="display: inline-block; padding: 16px 40px; background: linear-gradient(135deg, #002b55 0%, #00a75d 100%); color: #ffffff; text-decoration: none; border-radius: 10px; font-weight: 700; font-size: 16px; box-shadow: 0 8px 25px rgba(0, 43, 85, 0.2); transition: all 0.3s ease;">Reply to Message</a>
+        </div>
+
+        <!-- Security Note -->
+        <div style="margin-top: 40px; border-top: 1px solid #f1f5f9; padding-top: 25px; text-align: center;">
+            <p style="margin: 0; color: #94a3b8; font-size: 12px; line-height: 1.5;">
+                For your safety, never share your password or personal contact information outside of the SWIBBA secure chat platform.
+            </p>
+        </div>
+    </td>
+</tr>
